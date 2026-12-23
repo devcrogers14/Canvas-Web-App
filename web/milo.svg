@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>Neo</title>
+<g fill="none" stroke="#0cebf7" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<path d="M23 58H19A12 12 0 1 1 24 35C34 18 52 26 63 13Q66 19 60 24Q71 27 76 35A12 12 0 1 1 81 58H77"/>
+<path d="M50 44C40 29 23 36 23 54C23 70 35 79 50 79S77 70 77 54C77 36 60 29 50 44Z"/>
+<circle cx="38" cy="54" r="3.7" stroke="none" fill="#0cebf7"/>
+<path d="M57 55Q61 48 66 55M44 64Q50 72 56 64"/>
+</g></svg>

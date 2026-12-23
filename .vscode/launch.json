@@ -1,0 +1,15 @@
+{
+  "configurations": [
+    {
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "program": "${workspaceFolder}/web_app.py",
+      "name": "Run Canvas Web App",
+      "request": "launch",
+      "type": "debugpy",
+      "cwd": "${workspaceFolder}",
+      "justMyCode": true,
+      "console": "integratedTerminal"
+    }
+  ],
+  "version": "0.2.0"
+}

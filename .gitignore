@@ -1,0 +1,14 @@
+# Ignore local environment files
+.env
+.env.local
+
+# Ignore Python cache
+__pycache__/
+*.pyc
+# Keep local secrets and the Python environment out of Git
+.env.*
+!.env.example
+.venv/
+data/
+*.env.tmp
+/web/trackerLinks.js

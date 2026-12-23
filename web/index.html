@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Jungle — School &amp; Career Workspace</title>
+  <link rel="icon" href="/static/milo.svg" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- One-time initial preload overlay -->
+  <div class="preload-overlay" id="preloadOverlay" role="status" aria-live="polite" hidden>
+    <div class="preload-card">
+      <div class="preload-art-wrap">
+        <img class="preload-art" src="/static/monkey-loading.gif" alt="Animated ASCII monkey coding bubbles.py under drifting clouds" />
+      </div>
+      <div class="preload-badge">Study Jungle</div>
+      <h2 class="preload-title">Warming up Study Jungle…</h2>
+      <p class="preload-sub" id="preloadStatus">
+        Pulling all your courses, assignments, modules, grades, and calendar once. After this, switching tabs is instant!
+      </p>
+      <div class="preload-bar"><div class="preload-bar-fill"></div></div>
+      <span class="preload-note">Neo keeps your dashboard updated while you study.</span>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <img src="/static/milo.svg" width="34" alt="">
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Study Jungle</span>
+          <span class="brand-sub" id="brandHost">iit.instructure.com</span>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <button class="nav-item active" data-view="overview">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Overview</span>
+        </button>
+        <button class="nav-item" data-view="assignments">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>All Assignments</span>
+          <span class="nav-badge" id="navBadgeAssignments" hidden>0</span>
+        </button>
+        <button class="nav-item" data-view="modules">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          <span>Modules</span>
+        </button>
+        <button class="nav-item" data-view="calendar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>Calendar</span>
+        </button>
+        <button class="nav-item" data-view="grades">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>Grades &amp; What-If</span>
+        </button>
+        <button class="nav-item" data-view="syllabus">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Syllabus &amp; Schedule</span>
+        </button>
+        <div class="nav-divider"></div>
+        <button class="nav-item" data-view="external">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+          <span>Opportunities &amp; Other</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="connection-card" id="connectionCard" title="Configure Canvas connection">
+          <span class="status-dot" id="statusDot"></span>
+          <div class="connection-copy">
+            <span class="connection-label" id="connectionLabel">Checking…</span>
+            <span class="connection-sub" id="connectionSub">Canvas API</span>
+          </div>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn" id="sidebarToggleBtn" title="Toggle sidebar" aria-label="Toggle sidebar">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+          </button>
+          <div>
+            <h1 class="page-title" id="pageTitle">Overview</h1>
+            <p class="page-subtitle" id="pageSubtitle">Preloading your Canvas workspace…</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="search-box">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="globalSearch" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="searchResults" placeholder="Search everything  /" aria-label="Search everything" autocomplete="off">
+            <div id="searchResults" role="listbox" aria-label="Search results" hidden></div>
+          </div>
+          <button class="btn btn-soft btn-sm" id="aiQuickBtn" aria-label="Ask Neo" title="Ask Neo">
+            <img src="/static/milo.svg" width="24" height="24" alt="">
+            <span>Ask Neo</span>
+          </button>
+          <button class="btn btn-ghost btn-sm" id="refreshBtn" aria-label="Refresh" title="Refresh all Canvas data">
+            <svg class="refresh-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+            <span>Refresh</span>
+          </button>
+          <button class="icon-btn" id="themeBtn" title="Cycle theme: Light / Dark / OLED" aria-label="Cycle theme">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <button class="btn btn-primary btn-sm" id="settingsBtn" aria-label="Settings">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span>Settings</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Demo / Auth Banner (hidden automatically when live & connected!) -->
+      <div class="banner" id="modeBanner" hidden>
+        <div class="banner-content">
+          <strong id="bannerTitle">Preview Mode</strong>
+          <span id="bannerMessage">Your Canvas API token is revoked or missing. Paste a fresh token in Settings to load live data.</span>
+        </div>
+        <div class="banner-actions">
+          <button class="btn btn-sm btn-primary" id="bannerTokenBtn">Connect Canvas Token</button>
+          <button class="btn btn-sm btn-ghost" id="bannerToggleDemoBtn" hidden>Switch to Live</button>
+        </div>
+      </div>
+
+      <div id="syncNote" role="status" hidden></div>
+      <main class="content" id="viewContainer">
+        <div class="skeleton-grid">
+          <div class="skeleton skeleton-kpi"></div>
+          <div class="skeleton skeleton-kpi"></div>
+          <div class="skeleton skeleton-kpi"></div>
+          <div class="skeleton skeleton-kpi"></div>
+        </div>
+        <div class="skeleton skeleton-block"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Sidebar mobile backdrop -->
+  <div class="backdrop" id="sidebarBackdrop" hidden></div>
+
+  <!-- Detail Slide-over Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="drawer" id="detailDrawer" aria-hidden="true" role="dialog" aria-label="Item details">
+    <div class="drawer-header">
+      <div>
+        <div class="drawer-course" id="drawerCourse"></div>
+        <h2 class="drawer-title" id="drawerTitle">Details</h2>
+      </div>
+      <button class="icon-btn" id="drawerCloseBtn" aria-label="Close details">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="drawer-footer">
+      <a class="btn btn-primary" id="drawerExternalLink" href="#" target="_blank" rel="noopener noreferrer">Open in Canvas ↗</a>
+      <button class="btn btn-ghost" id="drawerCloseSecondary">Close</button>
+    </div>
+  </aside>
+
+  <!-- AI Next Steps Chat Modal -->
+  <div class="modal-backdrop" id="aiModal" hidden>
+    <div class="modal modal-wide modal-chat" role="dialog" aria-modal="true" aria-labelledby="aiModalHeading">
+      <div class="modal-header">
+        <div>
+          <h2 id="aiModalHeading" style="display:flex;align-items:center;gap:7px;"><img id="chatNeo" src="/static/milo.svg" alt="" width="38" height="38">Neo · Study buddy</h2>
+          <p class="modal-sub" id="aiModalSub">Ask or speak about your classes, GPA, syllabi, internships, or scholarships.</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button type="button" class="btn btn-sm btn-soft" id="aiPlanBtn" title="Generate structured P1/P2/P3 action plan">Action Plan</button>
+          <button type="button" class="icon-btn" id="aiSpeakToggle" title="Toggle read-aloud replies" aria-label="Toggle read aloud">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          </button>
+          <button type="button" class="btn btn-sm btn-ghost" id="aiClearChatBtn" title="Clear conversation">Clear</button>
+          <button class="icon-btn" id="aiCloseBtn" aria-label="Close advisor">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="chat-chips" id="aiStarterChips">
+        <button type="button" class="chat-chip" data-chip="What should I focus on first right now?">What should I do first?</button>
+        <button type="button" class="chat-chip" data-chip="Which classes are MUST GO and which can I skip based on attendance weights?">Can I skip any class?</button>
+        <button type="button" class="chat-chip" data-chip="Which internships have upcoming deadlines or overdue follow-ups?">Check my internships</button>
+        <button type="button" class="chat-chip" data-chip="Summarize my scholarships and their deadlines.">Check my scholarships</button>
+        <button type="button" class="chat-chip" data-chip="How is my GPA right now and what class would boost it the most?">How's my GPA?</button>
+      </div>
+      <div class="chat-stream" id="aiChatStream"></div>
+      <div class="chat-footer">
+        <form id="aiAskForm" class="chat-input-row">
+          <button type="button" class="icon-btn mic-btn" id="aiMicBtn" title="Speak your question" aria-label="Voice input">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+          </button>
+          <input type="text" id="aiPromptInput" placeholder="Ask anything about your classes, internships, or scholarships…" autocomplete="off" />
+          <button type="submit" class="btn btn-primary" id="aiGenerateBtn">Send</button>
+        </form>
+        <div class="ai-modal-foot">
+          <button type="button" class="btn btn-sm btn-ghost" id="aiOpenSettingsBtn">AI Settings</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings & Token Modal -->
+  <div class="modal-backdrop" id="settingsModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsHeading">
+      <div class="modal-header">
+        <div>
+          <h2 id="settingsHeading">Canvas Connection &amp; Settings</h2>
+          <p class="modal-sub">All API keys stay strictly inside your local <code>.env</code> file.</p>
+        </div>
+        <button class="icon-btn" id="settingsCloseBtn" aria-label="Close settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <section class="groveSettings">
+          <strong>Study reminders &amp; preferences</strong>
+          <p class="field-hint">Alerts run while this app is open, within 24 hours and 2 hours of a deadline. Preview data never triggers alerts.</p>
+          <button type="button" class="btn btn-sm btn-soft" id="alertToggle">Enable deadline alerts</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="restorePrefs">Restore session preferences</button>
+        </section>
+        <!-- Connected summary (auto-collapses token input once connected!) -->
+        <div class="settings-status-box" id="settingsStatusBox"></div>
+        <div id="replaceTokenRow" hidden style="display:flex;justify-content:flex-end;">
+          <button type="button" class="btn btn-sm btn-ghost" id="showTokenFormBtn">Replace Canvas Token</button>
+        </div>
+
+        <form id="tokenForm" class="stack-sm">
+          <label class="field">
+            <span>Canvas Instance URL</span>
+            <input type="url" id="settingCanvasUrl" value="https://iit.instructure.com" placeholder="https://iit.instructure.com" required />
+          </label>
+          <label class="field">
+            <span>Canvas Access Token</span>
+            <input type="password" id="settingToken" placeholder="Paste token from Canvas → Account → Settings → New Access Token" autocomplete="off" />
+            <small class="field-hint">Validated live against <code>/api/v1/users/self</code> before saving to <code>.env</code>.</small>
+          </label>
+          <label class="field">
+            <span>Timezone</span>
+            <select id="settingTimezone">
+              <option value="America/Chicago">America/Chicago (Central)</option>
+              <option value="America/New_York">America/New_York (Eastern)</option>
+              <option value="America/Denver">America/Denver (Mountain)</option>
+              <option value="America/Los_Angeles">America/Los_Angeles (Pacific)</option>
+              <option value="UTC">UTC</option>
+            </select>
+          </label>
+          <div class="row-actions">
+            <button type="submit" class="btn btn-primary" id="saveTokenBtn">Verify &amp; Save Token</button>
+            <span class="inline-msg" id="tokenFeedback"></span>
+          </div>
+        </form>
+
+        <hr class="divider" />
+
+        <!-- AI Integration Settings -->
+        <div class="stack-sm">
+          <div class="toggle-row">
+            <div>
+              <strong>AI Next Steps Integration (Optional)</strong>
+              <p class="field-hint" id="aiSettingSummary">Connect Gemini or OpenAI for tailored study &amp; deadline coaching.</p>
+            </div>
+            <button type="button" class="btn btn-sm btn-ghost" id="toggleAiFormBtn">Configure</button>
+          </div>
+          <form id="aiConfigForm" class="stack-sm" hidden>
+            <div class="two-col">
+              <label class="field">
+                <span>Provider</span>
+                <select id="settingAiProvider">
+                  <option value="gemini">Google Gemini</option>
+                  <option value="openai">OpenAI</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Model (optional)</span>
+                <input type="text" id="settingAiModel" placeholder="gemini-3.5-flash-lite" />
+              </label>
+            </div>
+            <label class="field">
+              <span>API Key</span>
+              <input type="password" id="settingAiKey" placeholder="Paste Gemini or OpenAI API key (leave blank to keep saved key)" autocomplete="off" />
+              <small class="field-hint">Stored locally in <code>.env</code> as <code>GEMINI_API_KEY</code> or <code>OPENAI_API_KEY</code>.</small>
+            </label>
+            <div class="row-actions">
+              <button type="submit" class="btn btn-primary btn-sm" id="saveAiBtn">Save AI Key</button>
+              <button type="button" class="btn btn-danger-ghost btn-sm" id="clearAiBtn">Clear Key</button>
+              <span class="inline-msg" id="aiFeedback"></span>
+            </div>
+          </form>
+        </div>
+
+        <hr class="divider" />
+
+        <form id="sheetForm" class="stack-sm">
+          <div class="field">
+            <span>Google Sheets Sync (Optional — Publish each tab as CSV)</span>
+            <small class="field-hint">In Google Sheets → <b>File → Share → Publish to the web</b>, change <b>Entire document</b> to each tab below (format: <b>Comma-separated values (.csv)</b>) and paste both links. Leave a box blank to keep its saved URL.</small>
+          </div>
+          <label class="field">
+            <span>Internships Tab CSV URL</span>
+            <input type="url" id="settingSheetUrl" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?gid=...&single=true&output=csv" />
+          </label>
+          <label class="field">
+            <span>Scholarships Tab CSV URL</span>
+            <input type="url" id="settingScholarUrl" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?gid=...&single=true&output=csv" />
+          </label>
+          <div class="row-actions">
+            <button type="submit" class="btn btn-ghost btn-sm">Save Sheet URLs</button>
+            <span class="inline-msg" id="sheetFeedback"></span>
+          </div>
+        </form>
+
+        <hr class="divider" />
+
+        <div class="toggle-row">
+          <div>
+            <strong>Appearance Theme</strong>
+            <p class="field-hint">Light, Dark slate, or pure black OLED with neon accents.</p>
+          </div>
+          <select class="select-ctrl" id="settingThemeSelect" aria-label="Theme">
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+            <option value="oled">OLED Black</option>
+          </select>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="toggle-row">
+          <div>
+            <strong>Preview / Demo Mode</strong>
+            <p class="field-hint">Shows sample IIT-style data so you can explore the layout before connecting a fresh token.</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="demoModeToggle" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Email Teacher Modal -->
+  <div class="modal-backdrop" id="emailTeacherModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="emailTeacherHeading">
+      <div class="modal-header">
+        <div>
+          <h2 id="emailTeacherHeading">Email Instructor</h2>
+          <p class="modal-sub" id="emailTeacherSub">Compose a quick email or save their address locally for one-click access.</p>
+        </div>
+        <button class="icon-btn" id="emailTeacherCloseBtn" aria-label="Close email modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="emailTeacherForm" class="stack-sm">
+          <label class="field">
+            <span>Instructor Email (saved locally per class)</span>
+            <input type="email" id="emailTeacherTo" placeholder="e.g. professor@iit.edu" />
+            <small class="field-hint" id="emailTeacherHint">IIT Canvas hides teacher emails from student API tokens — enter it once to save it for this class.</small>
+          </label>
+          <label class="field">
+            <span>Subject</span>
+            <input type="text" id="emailTeacherSubject" placeholder="Question about assignment" />
+          </label>
+          <label class="field">
+            <span>Message (optional)</span>
+            <textarea id="emailTeacherBody" rows="4" placeholder="Hi Professor,&#10;&#10;I had a quick question about..."></textarea>
+          </label>
+          <div class="row-actions" style="justify-content:space-between;">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="submit" class="btn btn-primary btn-sm">Open in Mail App ↗</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="emailTeacherCopyBtn">Copy Message</button>
+              <a class="btn btn-ghost btn-sm" id="emailTeacherCanvasInbox" href="https://iit.instructure.com/conversations#filter=type=inbox" target="_blank" rel="noopener noreferrer">Canvas Inbox ↗</a>
+            </div>
+            <button type="button" class="btn btn-sm btn-ghost" id="emailTeacherSaveOnlyBtn">Save Email</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Customize Classes Modal (Show/Hide + Reorder) -->
+  <div class="modal-backdrop" id="coursesModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="coursesModalHeading">
+      <div class="modal-header">
+        <div>
+          <h2 id="coursesModalHeading">Customize Classes</h2>
+          <p class="modal-sub">Toggle which classes are shown and drag (or use ↑/↓) to reorder them across the app.</p>
+        </div>
+        <button class="icon-btn" id="coursesModalCloseBtn" aria-label="Close customize classes">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="field-hint" id="coursesModalCount" style="margin:0;"></span>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn btn-sm btn-ghost" id="coursesShowAllBtn">Show All</button>
+            <button type="button" class="btn btn-sm btn-ghost" id="coursesResetOrderBtn">Reset Order</button>
+          </div>
+        </div>
+        <div id="coursesCustomizeList" class="customize-course-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <dialog id="dayDialog" aria-label="Daily schedule"></dialog>
+  <script src="/static/trackerLinks.js"></script>
+  <script src="/static/study.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

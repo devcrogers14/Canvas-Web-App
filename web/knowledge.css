@@ -23,3 +23,26 @@
 .knowledgeError {color:var(--danger);background:var(--danger-soft);padding:12px;border-radius:var(--radius-sm);}
 .knowledgeSrOnly {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
 @media(max-width:760px){.knowledgeShell{grid-template-columns:1fr;gap:12px;}.knowledgeList{max-height:230px;}.knowledgeSidebar,.knowledgeEditor{padding:14px;}.knowledgeWelcome{min-height:260px;}.knowledgeLinks{grid-template-columns:1fr;}}
+
+.knowledgeNavigation {display:flex;align-items:center;gap:5px;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:18px;min-width:0;}
+.knowledgeBreadcrumbs {display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0;color:var(--text-muted);font-size:13px;}
+.knowledgeBreadcrumbs button {color:var(--text-secondary);background:none;border:0;padding:3px 4px;cursor:pointer;font:inherit;border-radius:4px;}
+.knowledgeBreadcrumbs button:hover {background:var(--surface-hover);color:var(--text);}
+.knowledgeBreadcrumbs [aria-current=page] {color:var(--text);overflow-wrap:anywhere;}
+.knowledgeGroupTitle {font-size:11px;font-weight:600;color:var(--text-muted);padding:10px 6px 3px;}
+.knowledgeTreeRow {display:flex;align-items:center;min-width:0;padding-left:calc(var(--pageDepth)*12px);gap:2px;}
+.knowledgeTreeRow .knowledgeRow {flex:1;padding:8px 7px;font-size:13px;gap:2px;}
+.knowledgeTwist,.knowledgeTwistSpacer {width:20px;flex:0 0 20px;}
+.knowledgeTwist {border:0;background:transparent;color:var(--text-muted);padding:4px;cursor:pointer;border-radius:4px;}
+.knowledgeTwist:hover {background:var(--surface-hover);color:var(--text);}
+.knowledgeRow:focus-visible,.knowledgeTwist:focus-visible,.knowledgeBreadcrumbs button:focus-visible {outline:2px solid var(--accent);outline-offset:1px;}
+
+.jungleNavHeading {color:var(--text-muted);font-size:10px;font-weight:600;letter-spacing:.055em;text-transform:uppercase;margin:11px 10px 3px;}
+.knowledgeQuickPages {display:grid;gap:2px;margin:0 8px 6px 26px;border-left:1px solid var(--border);padding:2px 3px;}
+.knowledgeQuickPages[hidden] {display:none;}
+.knowledgeQuickPage {border:0;border-radius:6px;padding:7px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:none;color:var(--text-secondary);font-size:12px;cursor:pointer;}
+.knowledgeQuickPage:hover,.knowledgeQuickPage:focus-visible {background:var(--surface-hover);color:var(--text);}
+.sidebar.collapsed .jungleNavHeading,.sidebar.collapsed .knowledgeQuickPages {display:none;}
+/* Keep the existing footer reachable even on short laptop screens. */
+.sidebar .nav {min-height:0;overflow-y:auto;overflow-x:hidden;}
+.sidebar .nav > * {flex-shrink:0;}

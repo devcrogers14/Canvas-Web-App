@@ -24,8 +24,21 @@ def _connect(path: Path):
         id TEXT PRIMARY KEY, title TEXT NOT NULL, body TEXT NOT NULL,
         tags TEXT NOT NULL, course TEXT NOT NULL, assignment TEXT NOT NULL,
         pinned INTEGER NOT NULL, created_at TEXT NOT NULL,
-        updated_at TEXT NOT NULL, revision INTEGER NOT NULL
+        updated_at TEXT NOT NULL, revision INTEGER NOT NULL, parent_id TEXT
     )""")
+    # Version 2: existing notes are root pages; migrate without replacing data.
+    # Serialize schema changes if multiple clients open the notebook at once.
+    db.execute("BEGIN IMMEDIATE")
+    try:
+        columns = {row[1] for row in db.execute("PRAGMA table_info(notes)")}
+        if "parent_id" not in columns:
+            db.execute("ALTER TABLE notes ADD COLUMN parent_id TEXT")
+        db.execute("CREATE INDEX IF NOT EXISTS notes_parent_idx ON notes(parent_id)")
+        db.commit()
+    except Exception:
+        db.rollback()
+        db.close()
+        raise
     return db
 
 
@@ -71,6 +84,24 @@ def _validate(data):
             json.dumps(tags), json.dumps(course), json.dumps(assignment), int(pinned))
 
 
+def _parent(db, data, note_id):
+    parent = data.get("parent_id")
+    if parent is None:
+        return None
+    parent = _string(parent, 64, "parent page", True)
+    seen = {note_id}
+    current = parent
+    while current is not None:
+        if current in seen:
+            raise ValueError("A page cannot be nested inside itself or a descendant.")
+        seen.add(current)
+        row = db.execute("SELECT parent_id FROM notes WHERE id=?", (current,)).fetchone()
+        if row is None:
+            raise ValueError("Parent page does not exist.")
+        current = row["parent_id"]
+    return parent
+
+
 def _list(path):
     with closing(_connect(path)) as db:
         return [_decode(row) for row in db.execute(
@@ -80,21 +111,30 @@ def _list(path):
 def _write(path, method, note_id, data):
     now = datetime.now(timezone.utc).isoformat()
     with closing(_connect(path)) as db, db:
+        db.execute("BEGIN IMMEDIATE")
         if method == "POST":
             fields = _validate(data)
             note_id = str(uuid.uuid4())
-            db.execute("INSERT INTO notes VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-                       (note_id, *fields, now, now, 1))
+            parent = _parent(db, data, note_id)
+            db.execute("""INSERT INTO notes (id,title,body,tags,course,assignment,pinned,
+                created_at,updated_at,revision,parent_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                       (note_id, *fields, now, now, 1, parent))
         else:
             revision = data.get("revision") if isinstance(data, dict) else None
             if type(revision) is not int or revision < 1:
                 raise ValueError("A valid note revision is required.")
             if method == "PUT":
                 fields = _validate(data)
+                parent = _parent(db, data, note_id) if "parent_id" in data else None
+                if "parent_id" not in data:
+                    existing = db.execute("SELECT parent_id FROM notes WHERE id=?", (note_id,)).fetchone()
+                    parent = existing["parent_id"] if existing else None
                 result = db.execute("""UPDATE notes SET title=?, body=?, tags=?,
-                    course=?, assignment=?, pinned=?, updated_at=?, revision=revision+1
-                    WHERE id=? AND revision=?""", (*fields, now, note_id, revision))
+                    course=?, assignment=?, pinned=?, parent_id=?, updated_at=?, revision=revision+1
+                    WHERE id=? AND revision=?""", (*fields, parent, now, note_id, revision))
             else:
+                if db.execute("SELECT 1 FROM notes WHERE parent_id=? LIMIT 1", (note_id,)).fetchone():
+                    return 409, {"error": "Move or delete the subpages before deleting this page."}
                 result = db.execute("DELETE FROM notes WHERE id=? AND revision=?", (note_id, revision))
             if result.rowcount != 1:
                 current = db.execute("SELECT revision FROM notes WHERE id=?", (note_id,)).fetchone()

@@ -12,7 +12,8 @@ A local dashboard for keeping track of Canvas classes, assignments, modules, cal
 ## Experimental second brain (development branch)
 
 The Knowledge tab is a first step toward a personal workspace. Create searchable
-Markdown-text notes, pin them, tag them, connect them to a Canvas class or assignment,
+Markdown-text pages and nested subpages, navigate with breadcrumbs and page history,
+pin favorites, tag them, connect them to a Canvas class or assignment,
 and export individual notes as Markdown. Notes appear in the existing global search.
 Preview-mode Canvas links are labeled separately from live links.
 
@@ -25,6 +26,7 @@ to Neo, external agents, or any AI provider.
 
 This is an experimental branch; AI retrieval, Notion import, agent handoffs and
 multi-device synchronization are future work, not included in this version.
+See [the agent handoff](AGENT_HANDOFF.md) for the next development phase.
 
 ## How to run it
 1. Make sure you have Python 3.10+.

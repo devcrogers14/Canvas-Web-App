@@ -6,6 +6,7 @@ import csv
 import logging
 import hashlib
 from storage import account_key, cache_dashboard, write_json
+from knowledge import knowledge_routes
 import datetime
 import io
 import json
@@ -1035,6 +1036,7 @@ def create_web_app(
         Route("/api/external-deadlines", api_add_external_deadline, methods=["POST"]),
         Route("/api/external-deadlines/{item_id}", api_update_external_deadline, methods=["PATCH"]),
         Route("/api/external-deadlines/{item_id}", api_delete_external_deadline, methods=["DELETE"]),
+        *knowledge_routes(DATA_DIR),
         Mount("/static", app=StaticFiles(directory=str(WEB_DIR)), name="static"),
     ]
 

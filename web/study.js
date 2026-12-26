@@ -184,6 +184,7 @@ function searchRecords() {
     add("Syllabus",{...s,title:s.course_name || course?.name || "Syllabus "+id},()=>setView("syllabus"));
   }
   for (const e of state.external?.items || []) add(e.category || "Opportunity",e);
+  for (const n of knowledge.notes) add("Note", n, () => selectKnowledgeNote(n));
   for (const m of state.chatHistory) add("Chat",{title:m.content?.slice(0,90),content:m.content},()=>openAiModal(false));
   return records;
 }

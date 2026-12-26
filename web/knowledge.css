@@ -1,0 +1,25 @@
+.knowledgeShell {display:grid;grid-template-columns:minmax(210px, .85fr) minmax(0, 2fr);gap:18px;align-items:start;}
+.knowledgeSidebar,.knowledgeEditor {padding:20px;min-width:0;}
+.knowledgeBar {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+.knowledgeBar h2,.knowledgeWelcome h2 {font-size:19px;letter-spacing:-.025em;margin:0;}
+.knowledgeBar small,.knowledgeWelcome small {color:var(--text-muted);font-size:12px;}
+.knowledgeSidebar>.field {margin:16px 0 10px;}
+.knowledgeList {display:grid;gap:5px;max-height:58vh;overflow:auto;margin-bottom:12px;}
+.knowledgeRow {border:1px solid transparent;text-align:left;background:transparent;color:var(--text);border-radius:var(--radius-sm);padding:12px;cursor:pointer;display:grid;gap:5px;min-width:0;}
+.knowledgeRow:hover {background:var(--surface-hover);}
+.knowledgeRow.selected {background:var(--accent-soft);border-color:var(--accent);}
+.knowledgeRow strong,.knowledgeRow span,.knowledgeRow small {overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0;}
+.knowledgeRow small,.knowledgeRow span,.knowledgeEmpty {color:var(--text-muted);font-size:12px;}
+.knowledgeEditor form {display:grid;gap:16px;}
+.knowledgeLinks {display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.knowledgeLinks>* {min-width:0;}
+.knowledgeLinks select {width:100%;}
+.knowledgeBodyField textarea {resize:vertical;min-height:300px;line-height:1.6;font-family:inherit;font-size:14px;}
+.knowledgePin {display:flex;align-items:center;gap:6px;}
+.knowledgeActions {justify-content:flex-start;}
+.knowledgeActions .btn-danger-ghost {margin-left:auto;}
+.knowledgeWelcome {min-height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:28px;}
+.knowledgeWelcome p {max-width:370px;color:var(--text-secondary);margin:0;}
+.knowledgeError {color:var(--danger);background:var(--danger-soft);padding:12px;border-radius:var(--radius-sm);}
+.knowledgeSrOnly {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+@media(max-width:760px){.knowledgeShell{grid-template-columns:1fr;gap:12px;}.knowledgeList{max-height:230px;}.knowledgeSidebar,.knowledgeEditor{padding:14px;}.knowledgeWelcome{min-height:260px;}.knowledgeLinks{grid-template-columns:1fr;}}

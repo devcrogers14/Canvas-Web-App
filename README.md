@@ -9,6 +9,23 @@ A local dashboard for keeping track of Canvas classes, assignments, modules, cal
 - **What-If Grades:** Test out how future assignment scores affect your grade.
 - **Opportunities:** Local tracker for scholarships, internships, and custom deadlines.
 
+## Experimental second brain (development branch)
+
+The Knowledge tab is a first step toward a personal workspace. Create searchable
+Markdown-text notes, pin them, tag them, connect them to a Canvas class or assignment,
+and export individual notes as Markdown. Notes appear in the existing global search.
+Preview-mode Canvas links are labeled separately from live links.
+
+The notebook is stored in a local SQLite file at `data/knowledge.sqlite3` (excluded
+from Git), uses no new API keys or services, and is restricted to localhost.
+Back up this database together with your other local data when moving computers.
+Existing Canvas and opportunity-tracker data is unchanged. The notes API uses
+revision checks to reject conflicting edits. No note content is automatically sent
+to Neo, external agents, or any AI provider.
+
+This is an experimental branch; AI retrieval, Notion import, agent handoffs and
+multi-device synchronization are future work, not included in this version.
+
 ## How to run it
 1. Make sure you have Python 3.10+.
 2. Set up the virtual environment and install dependencies:

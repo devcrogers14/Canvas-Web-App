@@ -17,7 +17,7 @@ function readPreference(key, fallback) {
   const savedLastView = localStorage.getItem("canvas_last_view") || "overview";
 
   const state = {
-  view: ["overview", "assignments", "modules", "calendar", "grades", "syllabus", "external"].includes(savedLastView) ? savedLastView : "overview",
+  view: ["overview", "assignments", "modules", "calendar", "grades", "syllabus", "external", "knowledge"].includes(savedLastView) ? savedLastView : "overview",
   demo: false,
   bootstrapped: false,
   status: null,
@@ -472,6 +472,7 @@ const VIEW_META = {
   grades: ["Grades & What-If", "Expandable courses with teacher email, live Canvas link, and What-If scores"],
   syllabus: ["Syllabus & Schedule", "Upload syllabi or sync Canvas weights to see attendance advice & class schedule"],
   external: ["Opportunities & Other", "Internships, scholarships, and custom deadlines with status & countdowns"],
+  knowledge: ["Knowledge", "Your notes, ideas, and study material"],
 };
 
 function animateContainer() {
@@ -543,6 +544,8 @@ function renderCurrentView() {
   } else if (state.view === "syllabus") {
     if (state.overview) renderSyllabus();
     else bootstrapAll(true);
+  } else if (state.view === "knowledge") {
+    openKnowledge();
   } else if (state.view === "external") {
     if (state.external) renderExternal();
     else apiGet("/api/external-deadlines").then((d) => { state.external = d; renderExternal(); }).catch(renderError);
@@ -659,7 +662,8 @@ async function bootstrapAll(force = false) {
     if (state.bootstrapped) {
       if (force) renderCurrentView();
       showSyncNote("Sync unavailable · Showing previously loaded data. Refresh to retry.");
-    } else renderError(err);
+    } else if (state.view === "knowledge") openKnowledge();
+    else renderError(err);
     return false;
   } finally {
     if (seq===syncSequence) refreshIcon?.classList.remove("is-spinning");
@@ -3054,6 +3058,7 @@ async function init() {
   });
 
   installStudyTools();
+  refreshKnowledge();
 
   $("#tokenForm").addEventListener("submit", async (e) => {
     e.preventDefault();
